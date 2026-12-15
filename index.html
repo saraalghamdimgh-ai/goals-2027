@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>أهدافي 2027</title>
-<meta name="claude:search" content="لوحة رؤية (فيجن بورد) لسنة 2027 بشكل كولاج صور متلاصقة مع عبارات ملهمة، وصفحة ثانية للإنجازات تسجّل فيها تقدمك في كل هدف وإنجازاتك شهر بشهر. ألوان تختارها: خوخي، سماوي، نعناعي. تشبه لوحات Pinterest الجمالية ودفتر الإنجازات.">
+<meta name="claude:search" content="لوحة رؤية (فيجن بورد) لسنة 2027 بشكل كولاج صور متلاصقة مع عبارات ملهمة، وصفحة ثانية للإنجازات لتسجيل التقدم في كل هدف وإنجازاتك شهر بشهر. ألوان للاختيار: خوخي، سماوي، نعناعي. تشبه لوحات Pinterest الجمالية ودفتر الإنجازات.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -113,8 +113,8 @@ dialog label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}
   <form class="addrow" id="add">
     <input id="t" placeholder="هدف جديد، مثلاً: أسافر باريس" maxlength="120" aria-label="الهدف">
     <select id="c" aria-label="المجال"></select>
-    <button class="btn">أضيفي هدف</button>
-    <button type="button" class="ghost" id="addq">أضيفي عبارة</button>
+    <button class="btn">إضافة هدف</button>
+    <button type="button" class="ghost" id="addq">إضافة عبارة</button>
   </form>
   <div class="col" id="col"></div>
 </section>
@@ -124,14 +124,14 @@ dialog label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}
   <div class="wgrid">
     <div class="panel">
       <h2 id="mt"></h2>
-      <p class="sub">حرّكي الشريط لوين وصلتي في كل هدف بنهاية هالشهر، واكتبي وش سويتي. ينحفظ لحاله.</p>
+      <p class="sub">نسبة التقدم في كل هدف بنهاية الشهر، مع ملاحظة عمّا تم إنجازه. الحفظ تلقائي.</p>
       <div id="rows"></div>
     </div>
     <div>
       <div class="panel">
         <h3>إنجازات <span id="mt2"></span></h3>
         <ul class="wins" id="wins"></ul>
-        <form class="wadd" id="wadd"><input id="wt" maxlength="200" placeholder="وش أنجزتي؟ مثلاً: خلصت أول كتاب" aria-label="إنجاز جديد"><button class="btn">أضيفي</button></form>
+        <form class="wadd" id="wadd"><input id="wt" maxlength="200" placeholder="إنجاز جديد، مثلاً: إنهاء أول كتاب" aria-label="إنجاز جديد"><button class="btn">إضافة</button></form>
       </div>
       <div class="panel" style="margin-top:18px">
         <h3>سنتي بنظرة</h3>
@@ -146,12 +146,12 @@ dialog label{display:block;margin:10px 0 4px;font-weight:600;font-size:15px}
 <dialog id="dlg"><form method="dialog">
   <h4 id="dt">الهدف</h4>
   <div class="dph" id="dph"></div>
-  <div class="row" style="margin-top:4px"><label class="ghost lbtn" id="upl">صورة لهالهدف<input type="file" id="file" accept="image/*" hidden></label><button type="button" class="ghost" id="rmimg">شيلي الصورة</button></div>
-  <div class="row" style="margin-top:6px"><label class="ghost lbtn" id="uplc">صورة لكل أهداف <span id="cn" style="margin-inline-start:4px"></span><input type="file" id="filec" accept="image/*" hidden></label><button type="button" class="ghost" id="rmc">شيلي صورة المجال</button></div>
+  <div class="row" style="margin-top:4px"><label class="ghost lbtn" id="upl">صورة لهذا الهدف<input type="file" id="file" accept="image/*" hidden></label><button type="button" class="ghost" id="rmimg">إزالة الصورة</button></div>
+  <div class="row" style="margin-top:6px"><label class="ghost lbtn" id="uplc">صورة لكل أهداف <span id="cn" style="margin-inline-start:4px"></span><input type="file" id="filec" accept="image/*" hidden></label><button type="button" class="ghost" id="rmc">إزالة صورة المجال</button></div>
   <p class="hint" id="phint"></p>
   <label for="et">الهدف</label><input id="et" maxlength="120">
   <label for="ec">المجال</label><select id="ec"></select>
-  <label for="ew">ليش هذا الهدف مهم لك؟</label><textarea id="ew" rows="2" maxlength="300"></textarea>
+  <label for="ew">ما أهمية هذا الهدف؟</label><textarea id="ew" rows="2" maxlength="300"></textarea>
   <div class="row"><button class="btn" value="save">حفظ</button><button class="ghost" value="cancel">إلغاء</button><span class="sp"></span><button type="button" class="ghost" id="del">حذف</button></div>
 </form></dialog>
 
@@ -221,13 +221,13 @@ function renderBoard(){
     if(isQ(g))return `<button class="t q ${g.style==='dark'?'dark':g.style==='note'?'note':''} " data-id="${esc(g.id)}" style="${sz}${g.style?'':tint(g)}"><span>${esc(g.text)}</span></button>`;
     const p=pic(g);
     return `<button class="t${p.fit?' fit':''}" data-id="${esc(g.id)}" style="${sz}${tint(g)}">${p.html}<span class="lab">${esc(g.title)}<i>${ar(last(g))}%</i></span></button>`}).join('')
-    :`<div class="empty">لوحتك فاضية… أضيفي أول هدف وحطي له صورة تحبينها</div>`;
+    :`<div class="empty">لا توجد أهداف بعد. يمكن إضافة أول هدف من الأعلى</div>`;
 }
 function render(){renderBoard();if(location.hash==='#wins')renderWins()}
 
 async function putGoal(g,quiet){const i=goals.findIndex(x=>x.id===g.id);if(i<0)goals.push(g);else goals[i]=g;
   goals.sort((a,b)=>a.created-b.created);if(!quiet)render();ls('goals2027',goals);
-  if(gcol){try{await gcol.doc(g.id).set(g);$('status').textContent='محفوظ ✓'}catch(e){$('status').textContent='تعذّر الحفظ، تأكدي من الاتصال'}}}
+  if(gcol){try{await gcol.doc(g.id).set(g);$('status').textContent='محفوظ ✓'}catch(e){$('status').textContent='تعذّر الحفظ، يرجى التحقق من الاتصال'}}}
 async function delGoal(id){goals=goals.filter(g=>g.id!==id);render();ls('goals2027',goals);if(gcol){try{await gcol.doc(id).delete()}catch(e){}}}
 
 $('add').addEventListener('submit',e=>{e.preventDefault();const t=$('t').value.trim();if(!t)return;
@@ -238,16 +238,16 @@ $('col').addEventListener('click',e=>{const t=e.target.closest('.t');if(!t)retur
   draft=JSON.parse(JSON.stringify(g));$('dt').textContent=g.title;$('et').value=g.title;$('ec').value=g.cat;$('ew').value=g.why||'';
   $('del').dataset.sure='';$('del').textContent='حذف';drawPh();$('dlg').showModal()});
 $('qd').addEventListener('close',()=>{if($('qd').returnValue!=='save'||!qdraft)return;const t=$('qt').value.trim();if(!t)return;qdraft.text=t;qdraft.style=$('qs').value;putGoal(qdraft)});
-$('qdel').addEventListener('click',()=>{if(!$('qdel').dataset.sure){$('qdel').dataset.sure='1';$('qdel').textContent='متأكدة؟';return}$('qd').close('x');delGoal(qdraft.id)});
+$('qdel').addEventListener('click',()=>{if(!$('qdel').dataset.sure){$('qdel').dataset.sure='1';$('qdel').textContent='تأكيد الحذف؟';return}$('qd').close('x');delGoal(qdraft.id)});
 
 function drawPh(){const cat=$('ec').value||draft.cat;const p=pic(draft,cat);
   $('dph').innerHTML=busy?'جاري رفع الصورة…':p.html;if(p.fit)$('dph').querySelector('img').style.objectFit='contain';
   $('cn').textContent='«'+cat+'»';$('rmimg').hidden=!draft.img;$('rmc').hidden=!catImgs[cat];
   $('upl').hidden=!assets;$('uplc').hidden=!assets;
-  $('phint').textContent=p.own?'هذي صورة خاصة بهالهدف.':(catImgs[cat]&&!draft.img?'هذي صورة المجال، تتغير لو غيّرتي المجال.':'')}
+  $('phint').textContent=p.own?'هذه صورة خاصة بهذا الهدف.':(catImgs[cat]&&!draft.img?'هذه صورة المجال، وتتغير عند تغيير المجال.':'')}
 $('ec').addEventListener('change',()=>{if(draft)drawPh()});
 $('rmimg').addEventListener('click',()=>{draft.img='';draft.fit=false;drawPh()});
-$('del').addEventListener('click',()=>{if(!$('del').dataset.sure){$('del').dataset.sure='1';$('del').textContent='متأكدة؟ اضغطي مرة ثانية';return}$('dlg').close('x');delGoal(draft.id)});
+$('del').addEventListener('click',()=>{if(!$('del').dataset.sure){$('del').dataset.sure='1';$('del').textContent='تأكيد الحذف؟';return}$('dlg').close('x');delGoal(draft.id)});
 $('dlg').addEventListener('close',()=>{if($('dlg').returnValue!=='save'||!draft)return;
   draft.title=$('et').value.trim()||draft.title;draft.cat=$('ec').value;draft.why=$('ew').value.trim();putGoal(draft)});
 function shrink(file){return new Promise(res=>{const im=new Image(),u=URL.createObjectURL(file);
@@ -255,7 +255,7 @@ function shrink(file){return new Promise(res=>{const im=new Image(),u=URL.create
     cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);const t=/png|webp|gif/.test(file.type)?'image/png':'image/jpeg';cv.toBlob(b=>res(b||file),t,.86)};
   im.onerror=()=>{URL.revokeObjectURL(u);res(file)};im.src=u})}
 async function up(input,done){const f=input.files[0];input.value='';if(!f||!assets||!draft)return;busy=true;drawPh();
-  try{const r=await assets.upload(await shrink(f));done(r.id)}catch(e){$('phint').textContent='ما قدرت أرفع الصورة، جربي وحدة ثانية'}busy=false;if(draft)drawPh()}
+  try{const r=await assets.upload(await shrink(f));done(r.id)}catch(e){$('phint').textContent='تعذّر رفع الصورة، يرجى تجربة صورة أخرى'}busy=false;if(draft)drawPh()}
 $('file').addEventListener('change',()=>up($('file'),id=>{draft.img=id;draft.fit=false}));
 function saveCats(){ls('goals2027cats',catImgs);if(db)db.doc('prefs/cats').set({map:catImgs}).catch(()=>{});render()}
 $('filec').addEventListener('change',()=>up($('filec'),id=>{catImgs[$('ec').value]=id;saveCats()}));
@@ -272,10 +272,10 @@ function renderWins(){
     return `<div class="gr" data-id="${esc(g.id)}"><div class="th" style="${tint(g)}">${pic(g).html}</div><div>
       <div class="gt"><span>${esc(g.title)}</span><output>${has?ar(v)+'%':'—'}</output></div>
       <div class="rng"><input type="range" min="0" max="100" step="5" value="${v}" aria-label="نسبة ${esc(g.title)}"></div>
-      <input type="text" maxlength="300" placeholder="وش سويتي في هالهدف هالشهر؟" value="${esc(x&&x.n||'')}" aria-label="ملاحظة">
-    </div></div>`}).join(''):`<p class="sub">أضيفي أهدافك من لوحة الرؤية أول.</p>`;
+      <input type="text" maxlength="300" placeholder="ملاحظة عن التقدم في هذا الهدف هذا الشهر" value="${esc(x&&x.n||'')}" aria-label="ملاحظة">
+    </div></div>`}).join(''):`<p class="sub">تُضاف الأهداف أولاً من لوحة الرؤية.</p>`;
   const ws=wins.filter(w=>w.month===selM).sort((a,b)=>a.created-b.created);
-  $('wins').innerHTML=ws.length?ws.map(w=>`<li><span>${esc(w.text)}</span><button data-del="${esc(w.id)}" aria-label="حذف">×</button></li>`).join(''):`<p class="sub" style="margin:0">ما سجّلتي إنجازات لهالشهر بعد.</p>`;
+  $('wins').innerHTML=ws.length?ws.map(w=>`<li><span>${esc(w.text)}</span><button data-del="${esc(w.id)}" aria-label="حذف">×</button></li>`).join(''):`<p class="sub" style="margin:0">لا توجد إنجازات مسجّلة لهذا الشهر بعد.</p>`;
   const ps=gs.map(g=>last(g));
   $('sAvg').textContent=ar(ps.length?Math.round(ps.reduce((a,b)=>a+b,0)/ps.length):0)+'%';
   $('sWins').textContent=ar(wins.length);$('sDone').textContent=ar(ps.filter(p=>p>=100).length);
@@ -316,7 +316,7 @@ route();renderBoard();
       if(!gcol&&!remote.length&&goals.length){gcol=c;goals.forEach(g=>c.doc(g.id).set(g));$('status').textContent='محفوظ ✓';return}
       gcol=c;goals=remote.sort((a,b)=>a.created-b.created);ls('goals2027',goals);
       if(!$('rows').contains(document.activeElement))render();else renderBoard();
-      $('status').textContent='محفوظ ✓ يطلع لك من أي جهاز'},()=>{clearTimeout(timer);$('status').textContent='تعذّر الاتصال، الحفظ محلي مؤقتاً'});
+      $('status').textContent='محفوظ ✓ ويظهر من أي جهاز'},()=>{clearTimeout(timer);$('status').textContent='تعذّر الاتصال، الحفظ محلي مؤقتاً'});
     const wc=db.collection('wins');
     wc.onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
       const remote=snap.docs.map(d=>JSON.parse(JSON.stringify(d.data())));
